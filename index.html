@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shlok Vengurlekar – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f;
+    --surface:#12121a;
+    --surface2:#1a1a26;
+    --border:#2a2a3d;
+    --accent:#00e5b4;
+    --accent2:#7c6cfa;
+    --accent3:#ff6b6b;
+    --text:#f0eff9;
+    --muted:#7a788f;
+    --mono:'Space Mono',monospace;
+    --sans:'Syne',sans-serif;
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav-logo{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.05em}
+  .nav-links{display:flex;gap:2rem}
+  .nav-links a{font-size:13px;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(124,108,250,.12) 0%,transparent 70%);pointer-events:none}
+  .hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,180,.08) 0%,transparent 70%);pointer-events:none}
+  .hero-inner{max-width:900px;margin:0 auto;width:100%}
+  .hero-tag{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+  .hero-tag::before{content:'';display:inline-block;width:32px;height:1px;background:var(--accent)}
+  h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-.03em;margin-bottom:1.5rem}
+  h1 .name{display:block}
+  h1 .role{display:block;color:var(--muted);font-weight:400;font-size:clamp(1.4rem,3.5vw,2.4rem)}
+  .hero-desc{font-size:17px;color:var(--muted);max-width:520px;line-height:1.8;margin-bottom:3rem;font-family:var(--mono)}
+  .hero-meta{display:flex;gap:2rem;flex-wrap:wrap}
+  .hero-meta-item{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+  .hero-meta-item span{color:var(--accent)}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.3;pointer-events:none}
+
+  section{padding:5rem 2rem;max-width:900px;margin:0 auto}
+  .section-label{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+  .section-label::before{content:'//';opacity:.5}
+  h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:2.5rem}
+
+  .project-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:2rem}
+  .card-header{padding:2rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+  .project-title{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.5rem}
+  .project-subtitle{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.05em}
+  .badge{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:11px;padding:.3rem .75rem;border-radius:999px;background:rgba(0,229,180,.1);color:var(--accent);border:1px solid rgba(0,229,180,.2)}
+
+  .arch{padding:2rem;display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:nowrap;overflow-x:auto}
+  .arch-node{flex-shrink:0;text-align:center;position:relative}
+  .arch-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.75rem 1.1rem;min-width:100px;transition:border-color .2s,transform .2s;cursor:default}
+  .arch-box:hover{transform:translateY(-3px)}
+  .arch-box .chip{font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:.3rem;letter-spacing:.08em}
+  .arch-box .label{font-size:13px;font-weight:600}
+  .arch-box .sublabel{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:.2rem}
+  .arch-arrow{flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:0 .5rem;gap:4px}
+  .arch-arrow .proto{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.05em}
+  .arrow-line{width:32px;height:1px;background:var(--border);position:relative}
+  .arrow-line::after{content:'▶';position:absolute;right:-6px;top:-6px;font-size:9px;color:var(--muted)}
+
+  .spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border-radius:0 0 16px 16px;overflow:hidden}
+  .spec-item{background:var(--surface);padding:1.25rem 1.5rem}
+  .spec-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.4rem}
+  .spec-val{font-size:14px;font-weight:600;color:var(--text)}
+
+  .gesture-table{padding:0 2rem 2rem}
+  .gesture-row{display:grid;grid-template-columns:140px 1fr 1fr;gap:1rem;align-items:center;padding:.75rem 1rem;border-radius:8px;margin-bottom:.5rem;transition:background .15s}
+  .gesture-row:hover{background:var(--surface2)}
+  .gesture-row.header{color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.75rem}
+  .gesture-tag{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:12px;font-weight:700;padding:.35rem .8rem;border-radius:6px;letter-spacing:.05em}
+  .g-shake{background:rgba(255,107,107,.12);color:#ff6b6b;border:1px solid rgba(255,107,107,.25)}
+  .g-run{background:rgba(0,229,180,.12);color:var(--accent);border:1px solid rgba(0,229,180,.25)}
+  .g-walk{background:rgba(124,108,250,.12);color:var(--accent2);border:1px solid rgba(124,108,250,.25)}
+  .g-idle{background:rgba(122,120,143,.12);color:var(--muted);border:1px solid rgba(122,120,143,.25)}
+  .g-pick{background:rgba(255,200,80,.12);color:#ffc850;border:1px solid rgba(255,200,80,.25)}
+  .gesture-action{font-size:13px;font-weight:600}
+  .gesture-motor{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+  .skill-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;transition:border-color .2s,transform .2s}
+  .skill-card:hover{border-color:var(--accent2);transform:translateY(-2px)}
+  .skill-icon{font-size:1.5rem;margin-bottom:.75rem}
+  .skill-name{font-size:14px;font-weight:600;margin-bottom:.3rem}
+  .skill-tech{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--border)}
+  .tl-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+  .tl-dot{position:absolute;left:-2rem;top:5px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+  .tl-title{font-size:15px;font-weight:700;margin-bottom:.3rem}
+  .tl-desc{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.6}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:3rem}
+  .stat{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1rem}
+  .stat-num{font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .stat-num.green{color:var(--accent)}
+  .stat-num.purple{color:var(--accent2)}
+  .stat-num.red{color:var(--accent3)}
+  .stat-label{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:.4rem;letter-spacing:.05em}
+
+  .future-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+  .future-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;position:relative;overflow:hidden}
+  .future-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+  .future-card:nth-child(1)::before{background:var(--accent)}
+  .future-card:nth-child(2)::before{background:var(--accent2)}
+  .future-card:nth-child(3)::before{background:var(--accent3)}
+  .future-card:nth-child(4)::before{background:#ffc850}
+  .future-num{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:.5rem}
+  .future-title{font-size:14px;font-weight:700;margin-bottom:.4rem}
+  .future-desc{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.6}
+
+  footer{border-top:1px solid var(--border);padding:2rem}
+  .footer-inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .footer-name{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .footer-uni{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .footer-year{font-family:var(--mono);font-size:11px;color:var(--accent)}
+
+  hr{border:none;border-top:1px solid var(--border);margin:0}
+
+  @media(max-width:600px){
+    .arch{flex-direction:column}
+    .stats{grid-template-columns:1fr 1fr}
+    .gesture-row{grid-template-columns:1fr 1fr}
+    .gesture-row .gesture-motor{display:none}
+    .nav-links{gap:1rem}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SV_portfolio.exe</div>
+  <div class="nav-links">
+    <a href="#project">Project</a>
+    <a href="#architecture">System</a>
+    <a href="#skills">Skills</a>
+    <a href="#scope">Scope</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Automation &amp; Robotics Engineering</div>
+    <h1>
+      <span class="name">Shlok Vengurlekar</span>
+      <span class="role">Embedded Systems Designer</span>
+    </h1>
+    <p class="hero-desc">2nd Year · KLE Technological University<br>Building real-world automation at the intersection of sensors, microcontrollers, and mechanical control.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>›</span> KLE Tech University</div>
+      <div class="hero-meta-item"><span>›</span> B.Tech – Automation &amp; Robotics</div>
+      <div class="hero-meta-item"><span>›</span> Year 2 · 2025</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<section id="project">
+  <div class="section-label">Featured Project</div>
+  <h2>Human Activity Driven Smart Actuator System</h2>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num green">5</div>
+      <div class="stat-label">Activity Classes</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num purple">3</div>
+      <div class="stat-label">Core Components</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num red">RT</div>
+      <div class="stat-label">Real-Time Processing</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="card-header">
+      <div>
+        <div class="project-subtitle">PROBLEM STATEMENT</div>
+        <div class="project-title">Contactless Gesture-Controlled Actuation</div>
+      </div>
+      <div class="badge">Smart Door Lock</div>
+    </div>
+
+    <div style="padding:1.75rem 2rem;border-bottom:1px solid var(--border)">
+      <p style="font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.8;max-width:700px">Industrial, healthcare, and smart-home environments rely on physical switches and manual interfaces that increase response time and reduce accessibility. This system eliminates the need for physical contact — human motion becomes the control signal, and machines respond autonomously in real time.</p>
+    </div>
+
+    <div id="architecture" style="padding:1.75rem 2rem;border-bottom:1px solid var(--border)">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem">// System Architecture</div>
+      <div class="arch">
+
+        <div class="arch-node">
+          <div class="arch-box" style="border-color:rgba(0,229,180,.4)">
+            <div class="chip">SENSOR</div>
+            <div class="label">MPU6050</div>
+            <div class="sublabel">Accel + Gyro</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow">
+          <div class="proto">I²C</div>
+          <div class="arrow-line"></div>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-box" style="border-color:rgba(124,108,250,.5)">
+            <div class="chip">MCU · CLASSIFIER</div>
+            <div class="label">STM32</div>
+            <div class="sublabel">HAR Processing</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow">
+          <div class="proto">UART</div>
+          <div class="arrow-line"></div>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-box" style="border-color:rgba(255,200,80,.4)">
+            <div class="chip">MCU · CTRL</div>
+            <div class="label">Arduino Mega</div>
+            <div class="sublabel">Motor Commands</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow">
+          <div class="proto">PWM</div>
+          <div class="arrow-line"></div>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-box" style="border-color:rgba(255,107,107,.4)">
+            <div class="chip">DRIVER</div>
+            <div class="label">L298N</div>
+            <div class="sublabel">H-Bridge</div>
+          </div>
+        </div>
+
+        <div class="arch-arrow">
+          <div class="arrow-line"></div>
+        </div>
+
+        <div class="arch-node">
+          <div class="arch-box" style="border-color:rgba(255,107,107,.5)">
+            <div class="chip">ACTUATOR</div>
+            <div class="label">Stepper Motor</div>
+            <div class="sublabel">Lock Mechanism</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="gesture-table">
+      <div style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;margin-top:1.75rem">// Gesture → Action Mapping</div>
+      <div class="gesture-row header">
+        <div>Activity</div>
+        <div>Door Action</div>
+        <div>Motor Response</div>
+      </div>
+      <div class="gesture-row">
+        <span class="gesture-tag g-shake">⚡ SHAKE</span>
+        <div class="gesture-action">Unlock Door</div>
+        <div class="gesture-motor">200 steps CW, 15ms delay</div>
+      </div>
+      <div class="gesture-row">
+        <span class="gesture-tag g-run">▶ RUN</span>
+        <div class="gesture-action">Open Fast</div>
+        <div class="gesture-motor">400 steps CW, 8ms delay</div>
+      </div>
+      <div class="gesture-row">
+        <span class="gesture-tag g-walk">◈ WALK</span>
+        <div class="gesture-action">Partial Open</div>
+        <div class="gesture-motor">100 steps CW, 20ms delay</div>
+      </div>
+      <div class="gesture-row">
+        <span class="gesture-tag g-idle">● IDLE</span>
+        <div class="gesture-action">Stay Locked</div>
+        <div class="gesture-motor">No motion</div>
+      </div>
+      <div class="gesture-row">
+        <span class="gesture-tag g-pick">⊕ PICKPLACE</span>
+        <div class="gesture-action">Custom Sequence</div>
+        <div class="gesture-motor">Custom step pattern</div>
+      </div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-item">
+        <div class="spec-label">Microcontroller 1</div>
+        <div class="spec-val">STM32F103C8T6</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Microcontroller 2</div>
+        <div class="spec-val">Arduino Mega 2560</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Motion Sensor</div>
+        <div class="spec-val">MPU6050 (6-DOF)</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Communication</div>
+        <div class="spec-val">I²C + UART</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Motor Driver</div>
+        <div class="spec-val">L298N H-Bridge</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Classifier</div>
+        <div class="spec-val">Threshold-based HAR</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr>
+
+<section id="skills">
+  <div class="section-label">Engineering Skills</div>
+  <h2>Technical Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">Embedded Systems</div>
+      <div class="skill-tech">STM32 · Arduino · HAL</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📡</div>
+      <div class="skill-name">Sensor Interfacing</div>
+      <div class="skill-tech">I²C · MPU6050 · DMA</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔗</div>
+      <div class="skill-name">Communication</div>
+      <div class="skill-tech">UART · Serial Protocol</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Activity Recognition</div>
+      <div class="skill-tech">Signal Processing · HAR</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Motor Control</div>
+      <div class="skill-tech">L298N · Stepper · PWM</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">Automation</div>
+      <div class="skill-tech">Multi-MCU Architecture</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <div class="section-label">Build Process</div>
+  <h2>Development Timeline</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Phase 1 — Sensor Bring-Up</div>
+      <div class="tl-desc">Interfaced MPU6050 with STM32 over I²C. Validated raw accelerometer and gyroscope data streams in real time using UART debug output.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent2)"></div>
+      <div class="tl-title">Phase 2 — Activity Classifier</div>
+      <div class="tl-desc">Developed threshold-based classifier on STM32 to distinguish IDLE, WALK, RUN, SHAKE, and PICKPLACE from accelerometer magnitude and variance features.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent3)"></div>
+      <div class="tl-title">Phase 3 — UART Bridge</div>
+      <div class="tl-desc">Established reliable UART communication between STM32 and Arduino Mega. Designed a lightweight command protocol — single-byte activity codes for deterministic latency.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#ffc850"></div>
+      <div class="tl-title">Phase 4 — Motor Actuation</div>
+      <div class="tl-desc">Mapped each activity class to a unique stepper motor routine on Arduino Mega via L298N driver. Tuned step count and delay per gesture for natural mechanical response.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Phase 5 — System Integration</div>
+      <div class="tl-desc">End-to-end validation of the complete pipeline: gesture → sensor → STM32 → UART → Arduino → motor actuation in under 200ms.</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<section id="scope">
+  <div class="section-label">Roadmap</div>
+  <h2>Future Scope</h2>
+  <div class="future-grid">
+    <div class="future-card">
+      <div class="future-num">01</div>
+      <div class="future-title">ML-Based Classifier</div>
+      <div class="future-desc">Replace threshold logic with an Edge Impulse TinyML model trained on labeled IMU data for higher accuracy across users.</div>
+    </div>
+    <div class="future-card">
+      <div class="future-num">02</div>
+      <div class="future-title">Wireless Connectivity</div>
+      <div class="future-desc">Add ESP32 for Bluetooth/Wi-Fi, enabling remote monitoring, OTA firmware updates, and smartphone integration.</div>
+    </div>
+    <div class="future-card">
+      <div class="future-num">03</div>
+      <div class="future-title">Multi-Sensor Fusion</div>
+      <div class="future-desc">Integrate additional IMUs and flex sensors to build richer gesture vocabularies and eliminate false triggers.</div>
+    </div>
+    <div class="future-card">
+      <div class="future-num">04</div>
+      <div class="future-title">Industrial Deployment</div>
+      <div class="future-desc">Adapt the architecture for hands-free machine control in industrial settings and smart rehabilitation devices.</div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Shlok Vengurlekar · Automation &amp; Robotics Engineering</div>
+    <div class="footer-uni">KLE Technological University</div>
+    <div class="footer-year">2025 · 2nd Year</div>
+  </div>
+</footer>
+
+</body>
+</html>
